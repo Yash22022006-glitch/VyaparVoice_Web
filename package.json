@@ -1,0 +1,11 @@
+{
+  "name": "vyaparvoice-render",
+  "private": true,
+  "workspaces": [
+    "Downloads/Vyapar_Voice_V1-main/Vyapar_Voice_V1-main"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=react-example",
+    "start": "npm start --workspace=react-example"
+  }
+}
