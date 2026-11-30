@@ -2730,6 +2730,8 @@ async function startServer() {
           rec.unit_price = roundMoney(patch.unit_price as number);
           if (typeof rec.quantity === 'number' && rec.quantity >= 0) {
             rec.total_amount = roundMoney(rec.quantity * rec.unit_price);
+          } else if (rec.quantity === null || rec.quantity === undefined) {
+            rec.total_amount = rec.unit_price;
           }
         } else if (patch.total_amount === null && patch.unit_price === null) {
           rec.unit_price = null;

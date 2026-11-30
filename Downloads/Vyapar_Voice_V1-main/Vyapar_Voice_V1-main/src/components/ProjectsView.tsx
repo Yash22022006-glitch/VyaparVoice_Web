@@ -68,6 +68,11 @@ interface ItemCostDraft {
 
 const PROJECT_STATUSES: Array<Project['status']> = ['Active', 'On Hold', 'Completed'];
 
+function calculateLineTotal(quantity: number | null | undefined, unitPrice: number): number {
+  const effectiveQuantity = quantity === null || quantity === undefined ? 1 : quantity;
+  return Math.round(effectiveQuantity * unitPrice * 100) / 100;
+}
+
 export function ProjectsView({
   projects,
   calls,
@@ -142,8 +147,8 @@ export function ProjectsView({
     let nextTotal = getItemDraft(item).totalAmount;
     if (cleaned === '') {
       nextTotal = '';
-    } else if (num !== null && Number.isFinite(num) && num >= 0 && item.quantity !== null) {
-      nextTotal = String(Math.round(item.quantity * num * 100) / 100);
+    } else if (num !== null && Number.isFinite(num) && num >= 0) {
+      nextTotal = String(calculateLineTotal(item.quantity, num));
     }
     setItemDrafts((prev) => ({
       ...prev,
@@ -183,8 +188,8 @@ export function ProjectsView({
         total_amount:
           parsedTotal !== null && Number.isFinite(parsedTotal) && parsedTotal >= 0
             ? parsedTotal
-            : parsedRate !== null && Number.isFinite(parsedRate) && parsedRate >= 0 && item.quantity !== null
-              ? Math.round(item.quantity * parsedRate * 100) / 100
+            : parsedRate !== null && Number.isFinite(parsedRate) && parsedRate >= 0
+              ? calculateLineTotal(item.quantity, parsedRate)
               : null,
       };
     });
@@ -591,10 +596,9 @@ export function ProjectsView({
                 if (
                   parsedRate !== null &&
                   Number.isFinite(parsedRate) &&
-                  parsedRate >= 0 &&
-                  item.quantity !== null
+                  parsedRate >= 0
                 ) {
-                  return acc + item.quantity * parsedRate;
+                  return acc + calculateLineTotal(item.quantity, parsedRate);
                 }
                 return acc;
               }, 0);

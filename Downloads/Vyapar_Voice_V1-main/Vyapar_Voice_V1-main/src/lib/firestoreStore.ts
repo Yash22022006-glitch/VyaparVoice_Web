@@ -3351,6 +3351,8 @@ export async function sellerPricingFs(
         unitPrice = roundMoney(patch.unit_price!);
         if (typeof rec.quantity === 'number' && rec.quantity >= 0) {
           totalAmount = roundMoney(rec.quantity * unitPrice);
+        } else if (rec.quantity === null || rec.quantity === undefined) {
+          totalAmount = unitPrice;
         }
       } else if (patch.total_amount === null && patch.unit_price === null) {
         unitPrice = null;
