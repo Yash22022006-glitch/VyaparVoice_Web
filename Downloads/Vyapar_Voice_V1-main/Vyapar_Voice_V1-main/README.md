@@ -32,6 +32,12 @@ docker compose up --build
 
 Then open `http://localhost:3000`.
 
+## Deploying to Render
+
+The app is nested in `Downloads/Vyapar_Voice_V1-main/Vyapar_Voice_V1-main` in this repository. The root-level `render.yaml` configures Render to use that directory, install the Node dependencies, build the Vite frontend, and start the Express server.
+
+For an existing Render service that is not managed by the Blueprint, set its **Root Directory** to `Downloads/Vyapar_Voice_V1-main/Vyapar_Voice_V1-main`. Use `npm install --include=dev --legacy-peer-deps && npm run build` as the build command and `npm start` as the start command, with Node.js 22.
+
 ## Running Locally (Node.js 22+)
 
 ```bash

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: vyaparvoice-web
+    runtime: node
+    rootDir: Downloads/Vyapar_Voice_V1-main/Vyapar_Voice_V1-main
+    buildCommand: npm install --include=dev --legacy-peer-deps && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
